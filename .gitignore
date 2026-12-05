@@ -1,0 +1,14 @@
+# Personal files — never upload these
+rules-custom.txt
+BootLens-Report-*.html
+BootLens-*.csv
+
+# Build output
+*.zip
+dist/
+
+# Windows / editors
+Thumbs.db
+desktop.ini
+.vscode/
+*.bak

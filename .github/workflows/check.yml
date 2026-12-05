@@ -1,0 +1,32 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse BootLens.ps1
+        shell: powershell
+        run: |
+          $errors = $null
+          [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\BootLens.ps1), [ref]$null, [ref]$errors)
+          if ($errors) { $errors | ForEach-Object { Write-Host "::error::$($_.Extent.StartLineNumber): $($_.Message)" }; exit 1 }
+          Write-Host 'Parse OK'
+
+      - name: Text scan smoke test
+        shell: powershell
+        env:
+          BOOTLENS_DATA_DIR: ${{ runner.temp }}\bootlens-data
+        run: |
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -File .\BootLens.ps1 -ScanOnly -Lang en 2>&1 | Out-String
+          Write-Host $out
+          if ($out -notmatch '===== Summary =====') { Write-Host '::error::Scan summary missing'; exit 1 }

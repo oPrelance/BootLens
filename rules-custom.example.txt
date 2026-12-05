@@ -1,0 +1,26 @@
+﻿# BootLens (مِنظار) — قواعد مخصّصة / custom rules
+#
+# لتفعيلها: انسخ هذا الملف باسم  rules-custom.txt  بجانب BootLens.ps1 ثم اضغط «إعادة الفحص» (F5).
+# To use it: copy this file as  rules-custom.txt  next to BootLens.ps1, then press Rescan (F5).
+#
+# قواعدك لها الأولوية على القواعد المدمجة، لكنها لا تستطيع تخفيض عنصر «مهم» حمايةً لجهازك.
+# Your rules win over the built-in ones, but they can never downgrade an "Important" item (for your safety).
+#
+# الصيغة / Format:
+#   النوع: المفتاح >> التصنيف >> السبب بالعربي >> English reason (optional)
+#   type: key >> category >> Arabic reason >> English reason (optional)
+#
+#   النوع / type:
+#     svc  = اسم الخدمة، ويمكن كتابة عدة أسماء بينها فواصل   / service name(s), comma separated
+#     task = المسار الكامل للمهمة المجدولة مثل \MyFolder\MyTask / full scheduled task path
+#     pat  = تعبير نمطي (Regex) يُطابَق على الاسم والمسار والأمر والناشر / regex matched on name, path, command and publisher
+#
+#   التصنيف / category:
+#     suspicious | disable | optional | critical | neutral
+#
+# أمثلة / Examples (احذف # من بداية السطر لتفعيله / remove the leading # to enable a line):
+# svc: Spooler >> disable >> لا أملك طابعة. >> I don't have a printer.
+# svc: WSearch >> critical >> أعتمد على بحث ويندوز يومياً. >> I use Windows Search every day.
+# pat: Discord >> optional >> أحتاج إشعارات ديسكورد للعمل. >> I need Discord notifications for work.
+# pat: MyCompanyAgent >> critical >> برنامج الشركة، لا يُوقف. >> Company software, never stop it.
+# task: \MyFolder\MyTask >> disable >> مهمة قديمة لا أحتاجها. >> Old task I don't need.
