@@ -72,5 +72,5 @@
   BootLens.bat                 مشغّل البرنامج
   BootLens.ps1                 البرنامج نفسه (PowerShell + WPF، بدون أي تثبيت)
   rules-custom.example.txt     مثال للقواعد المخصّصة
-  README.md                    الشرح الكامل (عربي + English)
+  README.txt                   نفس الشرح بالإنجليزي (English)
   LICENSE                      الترخيص (MIT)
