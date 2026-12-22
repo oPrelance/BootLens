@@ -1,4 +1,4 @@
-﻿BootLens  (version 2.0.0)
+﻿BootLens  (version 1.1)
 Made by oPrelance — open source, MIT License
 Project page: https://github.com/oPrelance/BootLens
 ==================================================
@@ -7,7 +7,7 @@ What is it?
 A Windows 10/11 app that puts everything running in the background and at startup
 in one window:
   - Services
-  - Startup programs (registry Run keys + Startup folders, for all users and for you)
+  - Startup programs (registry Run keys + Startup folders + Microsoft Store apps)
   - Scheduled tasks (third-party ones + Windows telemetry tasks)
 
 Each item gets one of 5 categories, with a plain-language reason:
@@ -22,7 +22,7 @@ How to run
   1) If you downloaded the zip: right-click it > Properties > tick "Unblock" > OK, then extract it.
   2) Double-click BootLens.bat and accept the administrator prompt.
   Without administrator rights you can view everything and manage your own startup programs.
-  To try it without changing anything: run it with the -Demo option (sample data).
+  To try it without changing anything: run  BootLens.bat -Demo  (sample data).
 
 Quick start
   1) Click "Create restore point" (extra backup).
@@ -44,6 +44,13 @@ For each item
   - VirusTotal: checks the file's SHA-256 fingerprint only — the file is never uploaded
   - Open in Windows: Services / Task Scheduler / the exact Registry key
 
+Boot speed
+  - The "Boot delay" column shows how many seconds each program adds to your boot (an estimate).
+  - "Boot report" compares your boot before and after your changes.
+  - Turn on "Automatic monitoring" in Settings to measure each boot and get a notification when a
+    program adds itself to startup. It runs for seconds, then closes. Off until you turn it on.
+  - Removing BootLens: turn monitoring off first, then delete the folder.
+
 Safety
   - Important items are locked unless you turn on "Expert mode" (in Filters) and confirm.
   - Startup programs are disabled the same way Task Manager does it (nothing is deleted).
@@ -51,7 +58,7 @@ Safety
   - Every change is recorded and can be undone.
 
 Privacy
-  - No internet connection and no data collection. A browser opens only when you click Google or VirusTotal.
+  - No internet connection and no data collection. A browser opens only when you click a link button.
   - Your data stays on your PC in:  %LOCALAPPDATA%\BootLens\
       settings.json          settings
       changes.json           change log (for undo)
@@ -68,7 +75,8 @@ Settings (bottom of the sidebar)
   - Open the data folder, clear the "Disabled by me" list
 
 Shortcuts
-  F5 rescan  -  Ctrl+F search  -  Enter in the search box = Google search  -  Esc clear search
+  F5 rescan  -  Ctrl+F search  -  Enter in the search box = Google search
+  Esc clear search / close details
   Space = tick / untick the selected row
 
 Custom rules
